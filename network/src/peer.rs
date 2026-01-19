@@ -30,15 +30,15 @@ impl Peer {
         }
     }
 
-    pub fn send(&self, msg: NetworkHandleMessage) {
-        info!("send {:?} with {}", self.addr, msg);
-        if let Err(e) = self.tx.send(msg) {
-            error!(
-                error = ?e,
-                "Failed to send NetworkHandleMessage."
-            );
-        }
+pub fn send(&self, msg: NetworkHandleMessage) -> () {
+    info!("send {:?} with {}", self.addr, msg);
+    if let Err(e) = self.tx.send(msg) {
+        error!(
+            error = ?e,
+            "Failed to send NetworkHandleMessage."
+        );
     }
+}
 
     pub fn id(&self) -> u64 {
         self.id
