@@ -16,41 +16,43 @@ async fn main() {
 
     tokio::time::sleep(Duration::from_secs(3)).await;
 
+    // Changed initial transaction parameters for dev branch
     let tx = Transaction {
         chain_id: 0,
-        nonce: 0,
+        nonce: 1, // Different nonce
         to: addr_apple,
-        fee: 5,
-        value: U256::from(1000),
+        fee: 10, // Different fee
+        value: U256::from(2000), // Different value
     };
 
     let signed = create_signed(&key_pint, tx);
     let _ = send_tx_to_rpc(signed.clone(), boot_node_url).await.unwrap();
 
-    // Wait enough time for mining block..
+    // Wait for the block to be mined...
     tokio::time::sleep(Duration::from_secs(15)).await;
 
     for i in 1..5 {
+        // Different pattern for nonces, fees, and values
         let tx = Transaction {
             chain_id: 0,
-            nonce: 5 - i,
-            to: addr_apple,
-            fee: 5 * i as u128,
-            value: U256::from(1000 * i),
+            nonce: 6 + i,
+            to: addr_banana,
+            fee: 10 * i as u128,
+            value: U256::from(2000 * i),
         };
 
-        let signed = create_signed(&key_pint, tx);
+        let signed = create_signed(&_key_apple, tx);
         let _ = send_tx_to_rpc(signed.clone(), boot_node_url).await.unwrap();
 
         let tx = Transaction {
             chain_id: 0,
-            nonce: 4 - i,
-            to: addr_banana,
-            fee: 5 * i as u128,
-            value: U256::from(1000 * i),
+            nonce: 7 + i,
+            to: addr_apple,
+            fee: 10 * i as u128,
+            value: U256::from(2000 * i),
         };
 
-        let signed = create_signed(&_key_apple, tx);
+        let signed = create_signed(&key_pint, tx);
         let _ = send_tx_to_rpc(signed.clone(), boot_node_url).await.unwrap();
     }
 }
