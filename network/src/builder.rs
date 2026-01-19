@@ -21,7 +21,7 @@ impl NetworkBuilder {
     ) -> Result<NetworkHandle, NetworkStartError> {
         // Server Binding
         let listener = match TcpListener::bind((cfg.address, cfg.port)).await {
-            Ok(listner) => listner,
+            Ok(listener) => listener,
             Err(err) => return Err(NetworkStartError::LinstenerBindingError(err)),
         };
 
