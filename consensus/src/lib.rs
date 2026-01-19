@@ -199,7 +199,6 @@ impl<DB: DatabaseTrait> ConsensusEngine<DB> {
                                 network.send(NetworkHandleMessage::BroadcastBlock(block));
                             }
                             ConsensusHandleMessage::NewTransaction(_recovered) => {
-                                // 무조건 보낼까?
                                 builder_handle.send(PayloadBuilderHandleMessage::BuildPayload);
                                 // update current payload (maybe?)
                                 // pass now

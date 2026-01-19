@@ -1,4 +1,4 @@
-# pint-chain
+# Pint-chain
 ## Project Overview
  **pint-chain** is a Rust-based experimental **Layer 1 blockchain node project** designed for learning purposes.  
 The primary goal of this project is to understand how real-world blockchain clients operate internally by implementing a simplified Layer 1 blockchain from scratch.
@@ -82,7 +82,4 @@ This example uses pint-utils crates that sends test transactions.
 
 5. Remove Peer (Ctrl+C from Boot Node)
 <img width="1919" height="57" alt="2026-01-12 233914" src="https://github.com/user-attachments/assets/f35658b4-a6b5-4717-9837-e03424dacca2" />  <br>
-
-## TODO LIST
-1. Implement World State
 

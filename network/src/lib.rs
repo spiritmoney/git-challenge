@@ -32,7 +32,7 @@ pub struct NetworkManager<DB: DatabaseTrait> {
     network_handle: NetworkHandle,
     from_handle_rx: UnboundedReceiverStream<NetworkHandleMessage>,
     pool: Pool<DB>,
-    // Main Loop 이외에
+    
     peers: PeerList,
     consensus: Box<dyn Handle<Msg = ConsensusHandleMessage>>,
     config: NetworkConfig,
