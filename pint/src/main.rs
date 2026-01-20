@@ -46,11 +46,12 @@ struct Args {
 
 #[tokio::main]
 async fn main() {
-    // Enable backtraces unless a RUST_BACKTRACE value has already been explicitly provided.
+    // Enable backtraces if not already set
     if std::env::var_os("RUST_BACKTRACE").is_none() {
         unsafe { std::env::set_var("RUST_BACKTRACE", "1") };
     }
 
+    // Use colored formatting
     tracing_subscriber::fmt()
         .with_env_filter(
             EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")),
@@ -60,48 +61,44 @@ async fn main() {
         .init();
 
     let args = Args::parse();
-    info!(node_name = &args.name, "Try to launch PintChain Node.");
-    // info!("({}) Try to launch PintChain Node.", args.name);
+    info!(node_name = &args.name, "Trying to launch PintChain Node.");
 
     if args.remove_data {
         let pathbuf = get_db_path();
         if pathbuf.exists() {
             std::fs::remove_dir_all(&pathbuf).expect("Failed to remove DB directory");
         }
-        info!("Removing DB data Ok");
+        info!("Database removed successfully");
     }
 
-    let miner_address =
-        Address::from_hex(args.miner_address).expect("Wrong miner address! Node is shut.");
-
+    // Initialize node
+    let miner_address = Address::from_hex(args.miner_address).expect("Invalid miner address");
     let mut network_config = NetworkConfig::new(args.address, args.port, args.rpc_port);
     network_config.boot_node.is_boot_node = args.boot_node;
-    let block_config: BlockConfig = BlockConfig::new(miner_address);
-    let launch_context =
-        LaunchContext::new(network_config.clone(), block_config, args.in_memory_db);
+    let block_config = BlockConfig::new(miner_address);
+    let launch_context = LaunchContext::new(network_config.clone(), block_config, args.in_memory_db);
 
     let node = match launch_context.launch().await {
-        Ok(node) => node,
+        Ok(n) => n,
         Err(err) => {
-            error!(error = ?err, "Failed to launch PintChain Node.");
+            error!(error = ?err, "Failed to launch PintChain Node");
             return;
         }
     };
 
-    info!("[ Name: {} ] PintChain Node launcing Ok.", args.name);
+    info!("[Name: {}] Node launched successfully.", args.name);
 
     if args.boot_node && args.test {
         init_txs(&node);
     }
 
-    // Starts RPC Server
     // Graceful shutdown
     tokio::select! {
         _ = node.run_rpc(network_config) => {
-            info!("Rpc Server has been shutdown");
+            info!("RPC server shut down");
         },
         _ = signal::ctrl_c() => {
-            info!("Ctrl_C: Gracefully shutdown Node..")
+            info!("Shutdown signal received");
         }
     }
 }
