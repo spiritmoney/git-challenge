@@ -4,6 +4,7 @@ use primitives::{
     handle::{ConsensusHandleMessage, Handle, NetworkHandleMessage},
     types::BlockHash,
 };
+
 use provider::{DatabaseTrait, ProviderFactory};
 use rand::{rng, seq::IndexedRandom};
 use tokio::{
@@ -11,6 +12,7 @@ use tokio::{
     net::{TcpListener, TcpStream},
     time::Duration,
 };
+
 use tokio_stream::{StreamExt, wrappers::UnboundedReceiverStream};
 use tracing::{debug, error, info, warn};
 use transaction_pool::{Pool, error::PoolErrorKind, identifier::TransactionOrigin};
