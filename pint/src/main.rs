@@ -53,11 +53,8 @@ async fn main() {
 
     // Use colored formatting
     tracing_subscriber::fmt()
-        .with_env_filter(
-            EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info")),
-        )
-        .with_target(true)
-        .with_level(true)
+        .json()
+        .with_env_filter(EnvFilter::new("debug"))
         .init();
 
     let args = Args::parse();
@@ -66,7 +63,7 @@ async fn main() {
     if args.remove_data {
         let pathbuf = get_db_path();
         if pathbuf.exists() {
-            std::fs::remove_dir_all(&pathbuf).expect("Failed to remove DB directory");
+            std::fs::remove_dir_all(&pathbuf).expect("Failed to remove DB");
         }
         info!("Database removed successfully");
     }
